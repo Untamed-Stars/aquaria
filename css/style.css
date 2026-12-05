@@ -1,0 +1,246 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --water-dark: #03151c;
+    --water-mid: #073441;
+    --water-light: #126075;
+    --glass: rgba(180, 235, 245, 0.12);
+    --text: #e8f6f5;
+    --muted: #8eafb4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #020b10;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+#aquarium {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #347c85 0%, transparent 55%),
+        linear-gradient(180deg, #0c4653 0%, #062c38 35%, #03151d 100%);
+}
+
+#water {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% -15%, rgba(160, 237, 235, 0.3), transparent 60%),
+        linear-gradient(180deg, rgba(16, 92, 105, 0.12), transparent 55%);
+    pointer-events: none;
+}
+
+#water::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    opacity: 0.35;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(173, 239, 231, 0.12) 3deg,
+        transparent 7deg,
+        transparent 20deg
+    );
+    filter: blur(25px);
+    animation: caustics 18s linear infinite;
+}
+
+#water::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, transparent 60%, rgba(0, 8, 13, 0.55)),
+        radial-gradient(ellipse at center, transparent 30%, rgba(0, 8, 13, 0.35));
+}
+
+#header {
+    position: absolute;
+    z-index: 10;
+    top: 42px;
+    left: 52px;
+}
+
+#header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 8px;
+}
+
+#header p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#tank {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid rgba(177, 237, 244, 0.12);
+    box-shadow:
+        inset 0 0 100px rgba(0, 0, 0, 0.3),
+        inset 0 0 12px rgba(194, 245, 255, 0.08);
+}
+
+#environment,
+#fish,
+#plants {
+    position: absolute;
+    inset: 0;
+}
+
+#environment {
+    background:
+        radial-gradient(ellipse at 20% 75%, rgba(28, 91, 87, 0.4), transparent 35%),
+        radial-gradient(ellipse at 80% 80%, rgba(12, 69, 74, 0.4), transparent 40%);
+}
+
+#environment::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 22%;
+    background:
+        radial-gradient(ellipse at 20% 100%, #193c37, transparent 55%),
+        radial-gradient(ellipse at 80% 100%, #102f30, transparent 55%),
+        linear-gradient(180deg, transparent, #071d21);
+    filter: blur(8px);
+}
+
+#environment::after {
+    content: "";
+    position: absolute;
+    bottom: 12%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(105, 181, 170, 0.12);
+    box-shadow: 0 0 30px rgba(80, 190, 180, 0.12);
+}
+
+#plants {
+    transform-origin: bottom center;
+    pointer-events: none;
+}
+
+#plants::before,
+#plants::after {
+    content: "";
+    position: absolute;
+    bottom: -5%;
+    width: 35%;
+    height: 55%;
+    opacity: 0.7;
+    filter: blur(2px);
+    background:
+        repeating-linear-gradient(
+            75deg,
+            transparent 0 18px,
+            rgba(33, 106, 76, 0.8) 19px 24px,
+            transparent 25px 42px
+        );
+    transform-origin: bottom center;
+    animation: plantSway 7s ease-in-out infinite alternate;
+}
+
+#plants::before {
+    left: -5%;
+}
+
+#plants::after {
+    right: -5%;
+    transform: scaleX(-1);
+    animation-delay: -3s;
+}
+
+#controls {
+    position: absolute;
+    z-index: 20;
+    bottom: 35px;
+    left: 50%;
+    display: flex;
+    gap: 12px;
+    transform: translateX(-50%);
+    padding: 10px;
+    border: 1px solid rgba(180, 230, 240, 0.12);
+    border-radius: 14px;
+    background: rgba(2, 18, 24, 0.65);
+    backdrop-filter: blur(18px);
+}
+
+#controls button {
+    padding: 12px 20px;
+    border: 1px solid rgba(180, 230, 240, 0.12);
+    border-radius: 8px;
+    background: rgba(130, 200, 210, 0.07);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s;
+}
+
+#controls button:hover {
+    background: rgba(130, 200, 210, 0.2);
+    border-color: rgba(180, 230, 240, 0.4);
+}
+
+@keyframes caustics {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+    to {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+@keyframes plantSway {
+    from {
+        transform: rotate(-3deg);
+    }
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@media (max-width: 600px) {
+    #header {
+        top: 25px;
+        left: 25px;
+    }
+
+    #header h1 {
+        font-size: 27px;
+    }
+
+    #controls {
+        bottom: 20px;
+        width: calc(100% - 30px);
+        justify-content: center;
+    }
+
+    #controls button {
+        padding: 11px 12px;
+        font-size: 11px;
+    }
+}
