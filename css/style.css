@@ -173,36 +173,6 @@ body {
     pointer-events: none;
 }
 
-#plants::before,
-#plants::after {
-    content: "";
-    position: absolute;
-    bottom: -5%;
-    width: 35%;
-    height: 55%;
-    opacity: 0.7;
-    filter: blur(2px);
-    background:
-        repeating-linear-gradient(
-            75deg,
-            transparent 0 18px,
-            rgba(33, 106, 76, 0.8) 19px 24px,
-            transparent 25px 42px
-        );
-    transform-origin: bottom center;
-    animation: plantSway 7s ease-in-out infinite alternate;
-}
-
-#plants::before {
-    left: -5%;
-}
-
-#plants::after {
-    right: -5%;
-    transform: scaleX(-1);
-    animation-delay: -3s;
-}
-
 #controls {
     position: absolute;
     z-index: 20;
