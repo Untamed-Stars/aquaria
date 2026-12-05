@@ -45,51 +45,59 @@ body {
 }
 
 
+
 #water::before {
     content: "";
     position: absolute;
-    inset: -20%;
+    inset: -30%;
     background:
         radial-gradient(
-            ellipse at 25% 10%,
-            rgba(170, 240, 235, 0.20),
-            transparent 35%
+            ellipse at 20% 10%,
+            rgba(190, 255, 245, 0.55),
+            transparent 25%
         ),
         radial-gradient(
-            ellipse at 65% 15%,
-            rgba(120, 220, 225, 0.16),
-            transparent 40%
+            ellipse at 55% 5%,
+            rgba(130, 235, 240, 0.4),
+            transparent 30%
         ),
         radial-gradient(
-            ellipse at 85% 35%,
-            rgba(100, 190, 210, 0.12),
-            transparent 35%
+            ellipse at 85% 15%,
+            rgba(180, 250, 255, 0.45),
+            transparent 25%
         );
-    filter: blur(35px);
-    animation: underwaterGlow 12s ease-in-out infinite alternate;
+    filter: blur(45px);
+    animation: underwaterGlow 8s ease-in-out infinite alternate;
 }
-
-@keyframes underwaterGlow {
-    from {
-        transform: translate(-2%, -1%) scale(1);
-        opacity: 0.65;
-    }
-
-    to {
-        transform: translate(2%, 2%) scale(1.08);
-        opacity: 1;
-    }
-}
-
 
 #water::after {
     content: "";
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, transparent 60%, rgba(0, 8, 13, 0.55)),
-        radial-gradient(ellipse at center, transparent 30%, rgba(0, 8, 13, 0.35));
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.05),
+            transparent 50%,
+            rgba(0, 8, 13, 0.4)
+        );
+    pointer-events: none;
 }
+
+@keyframes underwaterGlow {
+    0% {
+        transform: translate(-5%, -2%) scale(0.9);
+    }
+
+    50% {
+        transform: translate(3%, 2%) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-2%, 4%) scale(1);
+    }
+}
+
 
 #header {
     position: absolute;
@@ -225,15 +233,6 @@ body {
 #controls button:hover {
     background: rgba(130, 200, 210, 0.2);
     border-color: rgba(180, 230, 240, 0.4);
-}
-
-@keyframes caustics {
-    from {
-        transform: rotate(0deg) scale(1);
-    }
-    to {
-        transform: rotate(360deg) scale(1.1);
-    }
 }
 
 @keyframes plantSway {
