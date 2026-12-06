@@ -609,3 +609,57 @@ body {
         linear-gradient(135deg, rgba(230, 185, 130, 0.8), rgba(100, 65, 40, 0.4));
     opacity: 0.85;
 }
+
+/* Natural fish lighting */
+
+.fish-body {
+    background:
+        radial-gradient(
+            ellipse at 28% 18%,
+            rgba(255, 255, 235, 0.9),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 45% 0%,
+            rgba(255, 230, 180, 0.45),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #e8c994 0%,
+            #c9945e 38%,
+            #a66d43 72%,
+            #65432f 100%
+        );
+
+    box-shadow:
+        inset 0 5px 9px rgba(255, 255, 255, 0.22),
+        inset 0 -9px 12px rgba(35, 19, 10, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Reflective sheen */
+
+.fish-body::before {
+    background:
+        linear-gradient(
+            115deg,
+            transparent 15%,
+            rgba(255, 255, 255, 0.22) 32%,
+            transparent 48%
+        );
+    opacity: 0.8;
+}
+
+/* Fine reflective scale texture */
+
+.fish-body::after {
+    background:
+        repeating-radial-gradient(
+            ellipse at 50% 100%,
+            transparent 0 5px,
+            rgba(255, 245, 220, 0.22) 6px 7px,
+            transparent 8px 11px
+        );
+    opacity: 0.55;
+}
