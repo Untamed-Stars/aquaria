@@ -575,18 +575,19 @@ body {
 .fish-body::after {
     content: "";
     position: absolute;
-    inset: 4px 8px;
+    inset: 5px 10px;
     border-radius: inherit;
-    background:
-        repeating-radial-gradient(
-            ellipse at 50% 100%,
-            transparent 0 5px,
-            rgba(255, 238, 200, 0.2) 6px 7px,
-            transparent 8px 11px
-        );
-    opacity: 0.65;
-}
 
+    background:
+        repeating-linear-gradient(
+            100deg,
+            transparent 0 8px,
+            rgba(255, 240, 210, 0.09) 9px,
+            transparent 10px 14px
+        );
+
+    opacity: 0.6;
+}
 /* Dorsal fin rays */
 .fish-dorsal {
     background:
